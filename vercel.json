@@ -16,7 +16,7 @@
   ],
   "headers": [
     {
-      "source": "/capa.png",
+      "source": "/(capa|capa-operacao).png",
       "headers": [
         {
           "key": "Access-Control-Allow-Origin",
