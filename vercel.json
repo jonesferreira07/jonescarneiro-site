@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/obrigada", "destination": "/obrigado" },
+    { "source": "/pagina-de-obrigado", "destination": "/obrigado" },
+    { "source": "/obrigado-atendimento", "destination": "/obrigado" }
+  ]
+}
