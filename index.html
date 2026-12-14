@@ -100,7 +100,9 @@
   .author-top h3{font-size:19px;font-weight:800}
   .author-top span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
   .quote{padding:18px 22px 22px;color:#CBD2DB;font-size:15.5px}
-  .quote::before{content:"“";display:block;font-size:44px;line-height:.6;color:var(--gold);margin-bottom:8px;font-family:Georgia,serif}
+  .quote::before,.quote::after{color:var(--gold);font-family:Georgia,serif;font-weight:700;font-size:1.35em;line-height:0}
+  .quote::before{content:"“";margin-right:3px}
+  .quote::after{content:"”";margin-left:2px}
   .badges{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
   .badges div{padding:14px 6px;text-align:center}
   .badges div+div{border-left:1px solid var(--line)}
