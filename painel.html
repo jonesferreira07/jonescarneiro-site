@@ -41,6 +41,8 @@
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
   .chip{font-size:12px;padding:3px 8px;border-radius:7px;background:#1C232B;color:#CBD2DB;white-space:nowrap}
   .chip.w{background:rgba(229,130,107,.15);color:#F2B4A5}
+  .chip.ia{background:linear-gradient(180deg,#F0CF7A,#D4A94F);color:#1A1407;font-weight:700}
+  .wa.ia{background:linear-gradient(180deg,#F0CF7A,#D4A94F);color:#1A1407}
   .scores{display:flex;gap:14px;align-items:center}
   .tot{font-size:26px;font-weight:800;min-width:56px}
   .tot small{font-size:12px;color:var(--muted);font-weight:600}
@@ -73,12 +75,13 @@
       <div class="kpi"><b id="k-total">0</b><small>Leads</small></div>
       <div class="kpi"><b id="k-novo">0</b><small>A abordar</small></div>
       <div class="kpi"><b id="k-comprou">0</b><small>Compraram</small></div>
-      <div class="kpi"><b id="k-media">0</b><small>Nota média</small></div>
+      <div class="kpi"><b id="k-ia">0</b><small>Perfil para IA</small></div>
     </div>
     <div class="tools">
       <input id="q" placeholder="Buscar por nome ou WhatsApp">
       <select id="fs"><option value="">Todos os status</option><option>novo</option><option>abordado</option><option>comprou</option><option>sem interesse</option></select>
       <select id="fw"><option value="">Todos os pontos fracos</option><option>Acolher</option><option>Conduzir</option><option>Vender</option></select>
+      <select id="fi"><option value="">Todo perfil de IA</option><option value="alto">IA: alto</option><option value="medio">IA: médio</option><option value="baixo">IA: baixo</option></select>
       <button class="btn ghost" id="csv">Baixar CSV</button>
       <button class="btn ghost" id="reload">Atualizar</button>
     </div>
@@ -115,15 +118,20 @@ function msg(r){
   const n = r.nome.split(' ')[0];
   return `Oi, ${n}! Aqui é o Jones Carneiro 😊 Vi que você fez o diagnóstico do seu atendimento e tirou ${r.nota_total}/100. O ponto que mais pede atenção no seu caso é *${r.ponto_fraco}*. Posso te mandar uma dica rápida sobre ${DICA[r.ponto_fraco]}?`;
 }
+function msgIA(r){
+  const n = r.nome.split(' ')[0];
+  const t = (r.tempo_repetitivo||'').toLowerCase();
+  return `Oi, ${n}! Aqui é o Jones Carneiro, da Alfa Consultoria Comercial 😊 Vi no seu diagnóstico que ${t ? 'você gasta '+t+' por dia com tarefas repetitivas' : 'o seu negócio tem perfil para usar IA'}. Hoje eu ajudo empresas a implantar inteligência artificial nos processos comerciais e de gestão. Topa uma conversa rápida de 15 minutos para eu te mostrar o que dá para automatizar aí?`;
+}
 function filtered(){
-  const q=$('#q').value.trim().toLowerCase(), fs=$('#fs').value, fw=$('#fw').value;
-  return rows.filter(r=>(!q||r.nome.toLowerCase().includes(q)||r.whatsapp.includes(q.replace(/\D/g,'')||'§'))&&(!fs||r.status===fs)&&(!fw||r.ponto_fraco===fw));
+  const q=$('#q').value.trim().toLowerCase(), fs=$('#fs').value, fw=$('#fw').value, fi=$('#fi').value;
+  return rows.filter(r=>(!q||r.nome.toLowerCase().includes(q)||r.whatsapp.includes(q.replace(/\D/g,'')||'§'))&&(!fs||r.status===fs)&&(!fw||r.ponto_fraco===fw)&&(!fi||r.perfil_ia===fi));
 }
 function render(){
   $('#k-total').textContent=rows.length;
   $('#k-novo').textContent=rows.filter(r=>r.status==='novo').length;
   $('#k-comprou').textContent=rows.filter(r=>r.status==='comprou').length;
-  $('#k-media').textContent=rows.length?Math.round(rows.reduce((a,r)=>a+r.nota_total,0)/rows.length):0;
+  $('#k-ia').textContent=rows.filter(r=>r.perfil_ia==='alto'||r.perfil_ia==='medio').length;
   const list=$('#list'); list.innerHTML='';
   const fr=filtered();
   if(!fr.length){ list.innerHTML='<div class="empty">Nenhum lead por aqui ainda. Divulgue jonescarneiro.com/diagnostico 🚀</div>'; return; }
@@ -135,7 +143,7 @@ function render(){
     el.querySelector('.nm').textContent=r.nome;
     el.querySelector('.meta').textContent=fmtWa(r.whatsapp)+' · '+fmtDate(r.created_at);
     const chips=el.querySelector('.chips');
-    [[r.ponto_fraco?'Fraco: '+r.ponto_fraco:'', 'w'],[r.nivel,''],[r.ramo||'',''],[r.origem&&r.origem!=='direto'?r.origem:'','']].forEach(([t,c])=>{ if(!t) return; const s=document.createElement('span'); s.className='chip '+c; s.textContent=t; chips.appendChild(s); });
+    [[r.perfil_ia==='alto'?'✦ IA: perfil alto':r.perfil_ia==='medio'?'✦ IA: perfil médio':'', 'ia'],[r.ponto_fraco?'Fraco: '+r.ponto_fraco:'', 'w'],[r.equipe?'Equipe: '+r.equipe:'',''],[r.tempo_repetitivo?'Repetitivo: '+r.tempo_repetitivo:'',''],[r.nivel,''],[r.ramo||'',''],[r.origem&&r.origem!=='direto'?r.origem:'','']].forEach(([t,c])=>{ if(!t) return; const s=document.createElement('span'); s.className='chip '+c; s.textContent=t; chips.appendChild(s); });
     el.querySelector('.tot').innerHTML=''; const tb=document.createElement('span'); tb.textContent=r.nota_total; el.querySelector('.tot').append(tb); const sm=document.createElement('small'); sm.textContent='/100'; el.querySelector('.tot').append(sm);
     const mini=el.querySelector('.mini');
     [['A',r.nota_acolher],['C',r.nota_conduzir],['V',r.nota_vender]].forEach(([k,v])=>{ const d=document.createElement('div'); d.innerHTML='<span></span><i><b></b></i><span></span>'; d.children[0].textContent=k; d.querySelector('b').style.cssText=`width:${v}%;background:${col(v)}`; d.children[2].textContent=v; mini.appendChild(d); });
@@ -143,16 +151,21 @@ function render(){
     ['novo','abordado','comprou','sem interesse'].forEach(s=>{ const o=document.createElement('option'); o.textContent=s; o.selected=r.status===s; sel.appendChild(o); });
     sel.addEventListener('change', async()=>{ try{ await rpc('diagnostico_status',{senha:pw,lead:r.id,novo_status:sel.value}); r.status=sel.value; render(); }catch(e){ alert('Não foi possível salvar.'); } });
     const a=el.querySelector('.wa'); a.href='https://wa.me/'+r.whatsapp+'?text='+encodeURIComponent(msg(r));
+    if(r.perfil_ia==='alto'||r.perfil_ia==='medio'){
+      const b2=a.cloneNode(true); b2.classList.add('ia'); b2.lastChild.textContent='Abordar IA';
+      b2.href='https://wa.me/'+r.whatsapp+'?text='+encodeURIComponent(msgIA(r)); a.after(b2);
+      b2.addEventListener('click', async()=>{ if(r.status==='novo'){ try{ await rpc('diagnostico_status',{senha:pw,lead:r.id,novo_status:'abordado'}); r.status='abordado'; setTimeout(render,400);}catch(e){} } });
+    }
     a.addEventListener('click', async()=>{ if(r.status==='novo'){ try{ await rpc('diagnostico_status',{senha:pw,lead:r.id,novo_status:'abordado'}); r.status='abordado'; setTimeout(render,400);}catch(e){} } });
     list.appendChild(el);
   });
 }
-['#q','#fs','#fw'].forEach(s=>$(s).addEventListener('input',render));
+['#q','#fs','#fw','#fi'].forEach(s=>$(s).addEventListener('input',render));
 $('#reload').addEventListener('click',()=>load().catch(()=>{}));
 $('#csv').addEventListener('click',()=>{
-  const head=['data','nome','whatsapp','ramo','nota_total','acolher','conduzir','vender','nivel','ponto_fraco','status','origem'];
+  const head=['data','nome','whatsapp','ramo','nota_total','acolher','conduzir','vender','nivel','ponto_fraco','equipe','tempo_repetitivo','uso_ia','perfil_ia','status','origem'];
   const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[head.join(';')].concat(filtered().map(r=>[fmtDate(r.created_at),r.nome,r.whatsapp,r.ramo,r.nota_total,r.nota_acolher,r.nota_conduzir,r.nota_vender,r.nivel,r.ponto_fraco,r.status,r.origem].map(esc).join(';')));
+  const lines=[head.join(';')].concat(filtered().map(r=>[fmtDate(r.created_at),r.nome,r.whatsapp,r.ramo,r.nota_total,r.nota_acolher,r.nota_conduzir,r.nota_vender,r.nivel,r.ponto_fraco,r.equipe,r.tempo_repetitivo,r.uso_ia,r.perfil_ia,r.status,r.origem].map(esc).join(';')));
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='leads-diagnostico.csv'; a.click();
 });

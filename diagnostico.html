@@ -6,7 +6,7 @@
 <title>Diagnóstico gratuito do seu atendimento — Jones Carneiro</title>
 <meta name="description" content="Descubra em 2 minutos a nota do seu atendimento em cada etapa do Método A.C.V. e o que está fazendo você perder vendas.">
 <meta property="og:title" content="Diagnóstico gratuito do seu atendimento">
-<meta property="og:description" content="10 perguntas, 2 minutos: descubra sua nota em Acolher, Conduzir e Vender.">
+<meta property="og:description" content="13 perguntas, 2 minutos: descubra sua nota em Acolher, Conduzir e Vender.">
 <meta property="og:url" content="https://jonescarneiro.com/diagnostico">
 <meta property="og:image" content="https://jonescarneiro.com/og-diagnostico.jpg">
 <meta property="og:image:width" content="1200">
@@ -166,6 +166,14 @@
     .track,.mini i{background:#eee!important}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+  .ia{margin-top:22px;padding:24px 22px;border-radius:20px;border:1px solid rgba(212,169,79,.55);background:radial-gradient(120% 90% at 100% 0%,rgba(212,169,79,.16),rgba(212,169,79,0) 55%),var(--card)}
+  .ia .tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#1A1407;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:5px 10px;border-radius:8px}
+  .ia h3{font-size:21px;line-height:1.25;margin:14px 0 8px}
+  .ia p{color:#CBD2DB;font-size:15px}
+  .ia ul{list-style:none;display:grid;gap:9px;margin:16px 0 20px}
+  .ia li{display:flex;gap:10px;font-size:14.5px;color:#DDE2E8}
+  .ia li::before{content:"✓";color:var(--gold2);font-weight:800}
+  .ia .by{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
   footer{text-align:center;padding:10px 22px 40px;color:#5E6875;font-size:12px}
   footer b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
   footer span{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:10px;margin-bottom:14px}
@@ -180,9 +188,9 @@
   <div class="wrap intro-body">
     <span class="label">Diagnóstico gratuito</span>
     <h1>Seu atendimento está <span class="g">vendendo ou espantando</span> clientes?</h1>
-    <p class="lead">Responda 10 perguntas rápidas e descubra a <b>nota do seu atendimento</b> em cada etapa do Método A.C.V., e o ponto exato onde você está perdendo vendas.</p>
+    <p class="lead">Responda 13 perguntas rápidas e descubra a <b>nota do seu atendimento</b> em cada etapa do Método A.C.V., e o ponto exato onde você está perdendo vendas.</p>
     <div class="facts">
-      <div><b>10</b><small>perguntas</small></div>
+      <div><b>13</b><small>perguntas</small></div>
       <div><b>2 min</b><small>para responder</small></div>
       <div><b>100%</b><small>gratuito</small></div>
     </div>
@@ -275,6 +283,7 @@
       <p class="price">Por apenas R$37 · acesso imediato · garantia de 7 dias</p>
     </div>
 
+    <div id="r-ia"></div>
     <div id="r-extras"></div>
 
     <div class="actions">
@@ -348,7 +357,13 @@ const Q = [
     'Sei quanto vendi, mas não tenho meta',
     'Tenho meta e acompanho meus números toda semana']}
 ];
-const STAGES = {A:'Acolher', C:'Conduzir', V:'Vender'};
+const B = [
+  {s:'N', k:'equipe', t:'Quantas pessoas vendem ou atendem clientes no seu negócio?', o:['Só eu','De 2 a 5 pessoas','De 6 a 20 pessoas','Mais de 20 pessoas']},
+  {s:'N', k:'tempo', t:'Quanto tempo por dia vai em tarefas repetitivas? (responder as mesmas perguntas, orçamentos, planilhas, cobranças, relatórios)', o:['Menos de 30 minutos','De 30 minutos a 1 hora','De 1 a 3 horas','Mais de 3 horas']},
+  {s:'N', k:'ia', t:'Como você usa inteligência artificial no seu negócio hoje?', o:['Ainda não uso e nem sei por onde começar','Uso o ChatGPT de vez em quando','Uso no dia a dia, mas sem um processo','Já uso e quero automatizar mais coisas']}
+];
+const ALL = Q.concat(B);
+const STAGES = {A:'Acolher', C:'Conduzir', V:'Vender', N:'Seu negócio'};
 const WEAK = {
   A:{t:'Acolher: o primeiro contato está esfriando o cliente',
      p:'É no começo da conversa que o cliente decide se confia em você. Respostas lentas, preço “seco” e atendimento genérico fazem ele procurar outro lugar antes mesmo de entender o seu valor.',
@@ -368,21 +383,21 @@ const LEVELS = [
 
 const $ = s => document.querySelector(s);
 const show = id => { ['intro','quiz','form','result'].forEach(x => $('#'+x).classList.toggle('hide', x!==id)); window.scrollTo(0,0); };
-const ans = new Array(Q.length).fill(null);
+const ans = new Array(ALL.length).fill(null);
 let cur = 0;
 const params = new URLSearchParams(location.search);
 const origem = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>params.get(k)?k.replace('utm_','')+'='+params.get(k):'').filter(Boolean).join('&').slice(0,200) || (()=>{ const ua=navigator.userAgent||''; const r=document.referrer||''; if(/Instagram/i.test(ua)||/instagram\.com/.test(r)) return 'instagram'; if(/FBAN|FBAV/i.test(ua)||/facebook\.com/.test(r)) return 'facebook'; if(/WhatsApp/i.test(ua)||/whatsapp/.test(r)) return 'whatsapp'; try{ return r ? 'ref='+new URL(r).hostname : 'direto'; }catch(e){ return 'direto'; } })();
 
 function renderQ(){
-  const q = Q[cur];
-  $('#barfill').style.width = (cur/Q.length*100)+'%';
-  $('#count').textContent = (cur+1)+'/'+Q.length;
+  const q = ALL[cur];
+  $('#barfill').style.width = (cur/ALL.length*100)+'%';
+  $('#count').textContent = (cur+1)+'/'+ALL.length;
   $('#back').disabled = false;
   const box = $('#qbox');
   box.innerHTML = '';
   const wrap = document.createElement('div'); wrap.className='fade';
   wrap.innerHTML = '<span class="stage"><i></i><span></span></span><h2></h2><div class="opts"></div>';
-  wrap.querySelector('.stage i').textContent = q.s;
+  wrap.querySelector('.stage i').textContent = q.s==='N' ? '+' : q.s;
   wrap.querySelector('.stage span').textContent = STAGES[q.s];
   wrap.querySelector('h2').textContent = q.t;
   const opts = wrap.querySelector('.opts');
@@ -394,7 +409,7 @@ function renderQ(){
     b.addEventListener('click', () => {
       ans[cur]=i;
       opts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-      setTimeout(() => { if (cur < Q.length-1){ cur++; renderQ(); } else { $('#barfill').style.width='100%'; show('form'); } }, 260);
+      setTimeout(() => { if (cur < ALL.length-1){ cur++; renderQ(); } else { $('#barfill').style.width='100%'; show('form'); } }, 260);
     });
     opts.appendChild(b);
   });
@@ -410,6 +425,15 @@ function scores(){
   const weak = Object.keys(p).sort((a,b)=>p[a]-p[b])[0];
   const lvl = LEVELS.find(l=>total<=l.max);
   return {total,p,weak,lvl};
+}
+
+function perfilIA(){
+  const e=ans[10], t=ans[11], u=ans[12];
+  let p = 0;
+  p += e>=2 ? 2 : e===1 ? 1 : 0;
+  p += t>=3 ? 2 : t===2 ? 1 : 0;
+  p += u>=2 ? 1 : 0;
+  return p>=3 ? 'alto' : p===2 ? 'medio' : 'baixo';
 }
 
 function waDigits(v){ let d = v.replace(/\D/g,''); if (d.length>=12 && d.startsWith('55')) return d; if (d.length===10||d.length===11) return '55'+d; return ''; }
@@ -432,7 +456,7 @@ $('#lead').addEventListener('submit', async e => {
   if (!$('#ok').checked){ $('#ok').focus(); return; }
   const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Calculando… ';
   const r = scores();
-  const payload = {nome, whatsapp:wa, ramo:$('#ramo').value||null, nota_total:r.total, nota_acolher:r.p.A, nota_conduzir:r.p.C, nota_vender:r.p.V, nivel:r.lvl.n, ponto_fraco:STAGES[r.weak], respostas:ans, origem, consentimento:true};
+  const payload = {nome, whatsapp:wa, ramo:$('#ramo').value||null, nota_total:r.total, nota_acolher:r.p.A, nota_conduzir:r.p.C, nota_vender:r.p.V, nivel:r.lvl.n, ponto_fraco:STAGES[r.weak], respostas:ans, origem, consentimento:true, equipe:B[0].o[ans[10]], tempo_repetitivo:B[1].o[ans[11]], uso_ia:B[2].o[ans[12]], perfil_ia:perfilIA()};
   try{
     await fetch(SB_URL+'/rest/v1/diagnostico_leads', {method:'POST', headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'}, body:JSON.stringify(payload)});
   }catch(err){}
@@ -483,6 +507,19 @@ function renderResult(nome, r){
   const wk=$('#r-week'); wk.innerHTML='';
   days.forEach((t,i)=>{ const d=document.createElement('div'); d.className='day'; d.innerHTML='<b></b><span></span>'; d.firstChild.textContent='DIA '+(i+1); d.lastChild.textContent=t; wk.appendChild(d); });
   $('#print').onclick=()=>window.print();
+
+  // oferta IA (Alfa Consultoria)
+  const pia = perfilIA(); const iaBox = $('#r-ia'); iaBox.innerHTML='';
+  if (pia !== 'baixo'){
+    const horas = B[1].o[ans[11]].toLowerCase();
+    const d=document.createElement('div'); d.className='ia';
+    d.innerHTML='<span class="tag">✦ Seu negócio tem perfil para IA</span><h3></h3><p></p><ul><li>Atendimento e follow-up com IA no WhatsApp, sem perder o tom humano</li><li>Orçamentos, relatórios e controles que se fazem sozinhos</li><li>Indicadores comerciais e de gestão em um só lugar</li></ul><a class="cta" target="_blank" rel="noopener">Quero conversar sobre IA no meu negócio</a><p class="by">Implantação de IA em processos comerciais e de gestão · Alfa Consultoria Comercial</p>';
+    d.querySelector('h3').textContent = ans[10]>=1 ? 'Sua equipe pode vender mais com IA trabalhando junto' : 'A IA pode fazer o trabalho repetitivo por você';
+    d.querySelector('p').textContent = 'Você contou que gasta '+horas+' por dia com tarefas repetitivas. Boa parte disso pode ser automatizada com inteligência artificial configurada para o seu negócio, liberando tempo para vender.';
+    const m = `Oi, Jones! Fiz o diagnóstico e quero saber sobre a implantação de IA no meu negócio.\nEquipe: ${B[0].o[ans[10]]}\nTarefas repetitivas: ${B[1].o[ans[11]]}\nUso de IA hoje: ${B[2].o[ans[12]]}`;
+    d.querySelector('a').href='https://wa.me/'+JONES_WA+'?text='+encodeURIComponent(m);
+    iaBox.appendChild(d);
+  }
   // extras
   const ex = $('#r-extras'); ex.innerHTML='';
   const addExtra = (title, text, link, label) => { const d=document.createElement('div'); d.className='extra'; d.innerHTML='<b></b><p></p><a></a>'; d.querySelector('b').textContent=title; d.querySelector('p').textContent=text; const a=d.querySelector('a'); a.href=link; a.textContent=label+' →'; ex.appendChild(d); };
