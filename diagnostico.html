@@ -371,7 +371,7 @@ const show = id => { ['intro','quiz','form','result'].forEach(x => $('#'+x).clas
 const ans = new Array(Q.length).fill(null);
 let cur = 0;
 const params = new URLSearchParams(location.search);
-const origem = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>params.get(k)?k.replace('utm_','')+'='+params.get(k):'').filter(Boolean).join('&').slice(0,200) || (document.referrer ? 'ref='+new URL(document.referrer).hostname : 'direto');
+const origem = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>params.get(k)?k.replace('utm_','')+'='+params.get(k):'').filter(Boolean).join('&').slice(0,200) || (()=>{ const ua=navigator.userAgent||''; const r=document.referrer||''; if(/Instagram/i.test(ua)||/instagram\.com/.test(r)) return 'instagram'; if(/FBAN|FBAV/i.test(ua)||/facebook\.com/.test(r)) return 'facebook'; if(/WhatsApp/i.test(ua)||/whatsapp/.test(r)) return 'whatsapp'; try{ return r ? 'ref='+new URL(r).hostname : 'direto'; }catch(e){ return 'direto'; } })();
 
 function renderQ(){
   const q = Q[cur];
