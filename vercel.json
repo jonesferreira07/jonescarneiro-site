@@ -1,8 +1,28 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/obrigada", "destination": "/obrigado" },
-    { "source": "/pagina-de-obrigado", "destination": "/obrigado" },
-    { "source": "/obrigado-atendimento", "destination": "/obrigado" }
+    {
+      "source": "/obrigada",
+      "destination": "/obrigado"
+    },
+    {
+      "source": "/pagina-de-obrigado",
+      "destination": "/obrigado"
+    },
+    {
+      "source": "/obrigado-atendimento",
+      "destination": "/obrigado"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/capa.png",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
   ]
 }
