@@ -278,8 +278,8 @@
     <div id="r-extras"></div>
 
     <div class="actions">
-      <a class="ghost wa" id="r-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>Falar com o Jones sobre meu resultado</a>
-      <a class="ghost" href="/">Conhecer o curso</a>
+      <a class="ghost wa" id="r-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>Falar com Jones Carneiro sobre meu resultado</a>
+      <a class="ghost" href="/">Conhecer o Curso: Atendimento que Vende</a>
     </div>
   </div>
 </section>
@@ -486,7 +486,7 @@ function renderResult(nome, r){
   // extras
   const ex = $('#r-extras'); ex.innerHTML='';
   const addExtra = (title, text, link, label) => { const d=document.createElement('div'); d.className='extra'; d.innerHTML='<b></b><p></p><a></a>'; d.querySelector('b').textContent=title; d.querySelector('p').textContent=text; const a=d.querySelector('a'); a.href=link; a.textContent=label+' →'; ex.appendChild(d); };
-  if (ans[8] <= 1) addExtra('Você está esquecendo clientes que iam comprar', 'Sem data de retorno, quem disse “vou pensar” acaba comprando de outra pessoa. O Organizaí lembra você de cada cliente na hora certa.', 'https://organizaipp.com', 'Conhecer o Organizaí');
+  if (ans[8] <= 1) addExtra('Você está esquecendo clientes que iam comprar', 'Sem data de retorno, quem disse “vou pensar” acaba comprando de outra pessoa. O OrganizAÍ lembra você de cada cliente na hora certa.', 'https://organizaipp.com', 'Conhecer o OrganizAÍ');
   if (ans[9] <= 1) addExtra('Sem metas, as vendas ficam no improviso', 'Na Operação Vendas no Controle você define metas, acompanha indicadores e monta uma rotina comercial com acompanhamento individualizado.', 'https://wa.me/'+JONES_WA+'?text='+encodeURIComponent('Oi, Jones! Fiz o diagnóstico e quero saber mais sobre a Operação Vendas no Controle.'), 'Quero saber mais');
   const msg = `Oi, Jones! Fiz o diagnóstico do meu atendimento.\nMinha nota: ${r.total}/100 (${r.lvl.n})\nAcolher ${r.p.A} · Conduzir ${r.p.C} · Vender ${r.p.V}\nQuero melhorar em: ${STAGES[r.weak]}`;
   $('#r-wa').href = 'https://wa.me/'+JONES_WA+'?text='+encodeURIComponent(msg);
