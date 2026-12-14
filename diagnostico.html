@@ -439,7 +439,7 @@ function perfilIA(){
 function waDigits(v){ let d = v.replace(/\D/g,''); if (d.length>=12 && d.startsWith('55')) return d; if (d.length===10||d.length===11) return '55'+d; return ''; }
 
 $('#wa').addEventListener('input', e => {
-  let d = e.target.value.replace(/\D/g,'').slice(0,11);
+  let d = e.target.value.replace(/\D/g,''); if (d.length>11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0,11);
   e.target.value = d.length>6 ? `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}` : d.length>2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
 });
 

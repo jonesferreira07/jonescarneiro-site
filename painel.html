@@ -110,7 +110,7 @@ $('#lf').addEventListener('submit', async e=>{
   e.preventDefault(); pw=$('#pw').value; $('#lerr').textContent='';
   try{ await load(); try{sessionStorage.setItem('painel_pw',pw);}catch(e){} }catch(err){ $('#lerr').textContent='Senha incorreta.'; }
 });
-const fmtWa = d => { const n=d.replace(/^55/,''); return n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n.length===10?`(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`:d; };
+const fmtWa = d => { let n=d.replace(/^55/,''); if(n.length>11 && n.startsWith('55')) n=n.slice(2); return n.length===11?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n.length===10?`(${n.slice(0,2)}) ${n.slice(2,6)}-${n.slice(6)}`:d; };
 const fmtDate = s => new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const col = v => v<45?'var(--red)':v<75?'var(--gold)':'var(--green)';
 const DICA = {Acolher:'como responder o primeiro contato sem deixar o cliente esfriar', Conduzir:'quais perguntas fazer para levar o cliente até a decisão', Vender:'como responder o “tá caro” e o “vou pensar” sem perder a venda'};
