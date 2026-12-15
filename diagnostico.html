@@ -151,6 +151,14 @@
   .day b{color:var(--gold2);font-size:13px;letter-spacing:.06em}
   .day span{color:#DDE2E8}
   .dl{margin-top:22px}
+  .dl-msg{margin-top:10px;font-size:14px;color:#CBD2DB;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .dl-msg a{color:var(--gold2);font-weight:700}
+  .ramo{margin-top:22px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+  .ramo h3{font-size:18px;margin:6px 0 8px}
+  .ramo>p{color:#CBD2DB;font-size:15px}
+  .ramo ul{list-style:none;display:grid;gap:9px;margin-top:14px}
+  .ramo li{display:flex;gap:10px;font-size:14.5px;color:#DDE2E8}
+  .ramo li::before{content:"→";color:var(--gold2);font-weight:800}
   @media print{
     @page{margin:14mm}
     body{background:#fff!important;color:#111}
@@ -231,6 +239,7 @@
           <option>Serviços (beleza, saúde, consultoria…)</option>
           <option>Venda direta / marketing de rede</option>
           <option>Alimentação</option>
+          <option>Educação (escola, cursos, aulas)</option>
           <option>Sou vendedor(a) de uma empresa</option>
           <option>Outro</option>
         </select></div>
@@ -263,6 +272,8 @@
       <ul id="r-wtips"></ul>
     </div>
 
+    <div id="r-ramo"></div>
+
     <div class="plan">
       <span class="label">Seu plano de ação</span>
       <h3>O que fazer a partir de hoje</h3>
@@ -276,7 +287,7 @@
       <div id="r-week"></div>
     </div>
 
-    <div class="dl"><button class="ghost" id="print" type="button">Baixar meu relatório em PDF</button></div>
+    <div class="dl"><button class="ghost" id="print" type="button">Baixar meu relatório em PDF</button><p class="dl-msg" id="dl-msg" hidden></p></div>
 
     <div class="offer">
       <span class="label">Próximo passo</span>
@@ -387,6 +398,17 @@ const LEVELS = [
   {max:100, n:'Atendimento que vende', d:'Seu atendimento já tem processo. O próximo nível é ter constância, metas e números acompanhados de perto.'}
 ];
 
+
+const RAMO = [
+  {k:'Educação', t:'Escolas, cursos e aulas', p:'Em educação, quem decide quase nunca é só o aluno: pais e responsáveis comparam várias opções e só fecham depois de conhecer o lugar e confiar em quem ensina. O seu atendimento precisa levar cada conversa até uma visita ou aula experimental com data marcada.', tips:['Leve todo contato para uma visita ou aula experimental com dia e hora marcados','Pergunte o objetivo do aluno (reforço, vestibular, idioma, carreira) antes de falar de preço e horário','Volte a falar com quem visitou em até 48 horas: depois disso a decisão esfria','Comece a rematrícula antes do fim do período, com uma condição para quem renova cedo','Peça indicação aos pais e alunos logo depois de um bom resultado'], s:'Oi, [nome]! Que bom o seu interesse no [curso]. Para eu te indicar a turma certa: é para você ou para o seu filho(a)? E qual é o objetivo principal? Se quiser, já deixo uma aula experimental agendada para você conhecer a gente.'},
+  {k:'Produtos', t:'Lojas, revenda e catálogo', p:'Quem vende produto compete com preço o tempo todo. O que tira você dessa briga é a conversa: entender para que o cliente quer e indicar a opção certa, em vez de mandar o catálogo inteiro.', tips:['Antes de mandar foto ou catálogo, pergunte para quem é e para quando precisa','Mande no máximo 3 opções, já explicando por que cada uma serve para ele','Avise quem já comprou quando chegar novidade parecida com o que levou'], s:'Oi, [nome]! Tenho sim 😊 Para eu te mostrar as opções certas: é para você ou para presente? E tem algum estilo ou cor que você prefere?'},
+  {k:'Serviços', t:'Serviços (beleza, saúde, consultoria)', p:'Em serviços, o cliente compra confiança antes de comprar o serviço. Agenda cheia vem de retorno e recorrência, não só de cliente novo.', tips:['Mostre resultado de clientes (com autorização) antes de falar de preço','Saia de todo atendimento com o próximo horário já marcado','Tenha uma lista de quem não volta há mais de 30 dias e chame com uma condição'], s:'Oi, [nome]! Que bom que você me chamou. Me conta o que você quer resolver, que eu te explico como funciona e já vejo um horário para você.'},
+  {k:'Venda direta', t:'Venda direta e marketing de rede', p:'Na venda direta, o dinheiro está na recompra e na indicação. Quem acompanha cada cliente depois da primeira compra vende o mês inteiro, não só no lançamento.', tips:['Anote quando cada cliente vai precisar repor e chame alguns dias antes','Depois de cada venda, pergunte quem mais pode gostar do produto','Separe o atendimento de cliente do convite para o negócio: uma conversa de cada vez'], s:'Oi, [nome]! Passando para saber como você está se sentindo com o [produto]. Pelo tempo de uso, ele deve estar acabando: quer que eu já separe o próximo?'},
+  {k:'Alimentação', t:'Alimentação', p:'Em alimentação, a venda é rápida e o cliente decide pelo celular. Responder rápido, ter cardápio claro e lembrar o cliente nos dias certos faz o pedido se repetir.', tips:['Deixe uma mensagem pronta com cardápio, horários e forma de pedido','Ofereça um complemento em todo pedido (bebida, sobremesa, porção maior)','Chame quem não pede há duas semanas no dia e horário em que costumava pedir'], s:'Oi, [nome]! Que bom te ver por aqui 😊 Hoje temos [destaque do dia]. Quer que eu já anote o seu pedido?'},
+  {k:'Sou vendedor', t:'Vendedor(a) de uma empresa', p:'Como vendedor, o seu resultado depende da sua carteira. Quem organiza os retornos e acompanha os próprios números bate meta com menos esforço.', tips:['Mantenha uma lista dos seus clientes com data do próximo contato','Acompanhe toda semana quantas conversas viraram venda','Peça ao seu gestor os argumentos que mais fecham na sua empresa e treine com eles'], s:'Oi, [nome]! Combinamos de falar hoje. Consegui [condição ou resposta à dúvida]. Fechamos?'}
+];
+const ramoOf = v => RAMO.find(x => v && v.startsWith(x.k));
+
 const $ = s => document.querySelector(s);
 const show = id => { ['intro','quiz','form','result'].forEach(x => $('#'+x).classList.toggle('hide', x!==id)); window.scrollTo(0,0); };
 const ans = new Array(ALL.length).fill(null);
@@ -472,6 +494,76 @@ $('#lead').addEventListener('submit', async e => {
   renderResult(nome, r);
 });
 
+
+let LAST = null;
+const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(navigator.userAgent||'');
+function loadJsPDF(){
+  if (window.jspdf) return Promise.resolve();
+  return new Promise((ok,err)=>{ const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload=ok; sc.onerror=err; document.head.appendChild(sc); });
+}
+const clean = t => String(t||'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/→/g,'-').replace(/[^\x00-\xFF]/g,'').replace(/ +/g,' ').trim();
+function montarPDF(){
+  const {jsPDF} = window.jspdf; const doc = new jsPDF({unit:'mm',format:'a4'});
+  const {nome, r, order, days, rm} = LAST;
+  const W=210, M=16, CW=W-2*M; let y=0;
+  const gold=[184,137,47], ink=[20,22,26], mut=[95,104,117];
+  const page = need => { if (y+need>282){ doc.addPage(); y=18; } };
+  const txt = (t,size,color,style,gap) => { doc.setFont('helvetica',style||'normal'); doc.setFontSize(size); doc.setTextColor(...color); const lines=doc.splitTextToSize(clean(t),CW); lines.forEach(l=>{ page(size*0.45); doc.text(l,M,y); y+=size*0.42; }); y+=gap||0; };
+  const label = t => { page(10); doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(...gold); doc.text(clean(t).toUpperCase(),M,y,{charSpace:0.6}); y+=5; };
+  // capa
+  doc.setFillColor(11,14,17); doc.rect(0,0,W,52,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(212,169,79); doc.text('DIAGNÓSTICO DO ATENDIMENTO · MÉTODO A.C.V.',M,16,{charSpace:0.5});
+  doc.setFontSize(22); doc.setTextColor(242,244,247); doc.text(clean(nome),M,28);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(170,178,190); doc.text('Por Jones Carneiro · jonescarneiro.com',M,36);
+  doc.setFont('helvetica','bold'); doc.setFontSize(30); doc.setTextColor(240,207,122); doc.text(String(r.total),W-M,30,{align:'right'});
+  doc.setFontSize(8); doc.setTextColor(170,178,190); doc.text('DE 100',W-M,36,{align:'right'});
+  y=64;
+  txt(r.lvl.n,16,ink,'bold',1); txt(r.lvl.d,10.5,mut,'normal',5);
+  // barras
+  ['A','C','V'].forEach(k=>{ const v=r.p[k]; page(12);
+    doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(...ink); doc.text(STAGES[k],M,y);
+    doc.setTextColor(...mut); doc.text(v+'/100',W-M,y,{align:'right'}); y+=2.5;
+    doc.setFillColor(230,232,236); doc.roundedRect(M,y,CW,3,1.5,1.5,'F');
+    const c = v<45?[214,88,70]:v<75?[212,169,79]:[60,170,110]; doc.setFillColor(...c); if(v>0) doc.roundedRect(M,y,Math.max(3,CW*v/100),3,1.5,1.5,'F'); y+=9; });
+  y+=2;
+  const w = WEAK[r.weak];
+  label('O que mais pede atenção'); txt(w.t,13,ink,'bold',1); txt(w.p,10.5,mut,'normal',2);
+  w.tips.forEach(t=>txt('-  '+t,10.5,ink,'normal',1)); y+=5;
+  if (rm){ label('No seu ramo: '+rm.t); txt(rm.p,10.5,mut,'normal',2); rm.tips.forEach(t=>txt('-  '+t,10.5,ink,'normal',1)); y+=1; txt('Mensagem pronta: '+rm.s,10,[30,90,60],'italic',6); }
+  label('Seu plano de ação');
+  if(!order.length) txt('Seu atendimento está redondo em todas as etapas. O próximo nível é constância: metas semanais e acompanhamento dos seus números.',10.5,ink,'normal',4);
+  order.forEach((x,k)=>{ page(24); txt((k+1)+'. '+x.q.f.a+'  ('+STAGES[x.q.s]+')',11.5,ink,'bold',1); txt(x.q.f.p,10.5,mut,'normal',1); txt('Hoje: '+x.q.o[x.v],9.5,[170,80,60],'normal',1); if(x.q.f.s) txt('Mensagem pronta: '+x.q.f.s,10,[30,90,60],'italic',1); y+=4; });
+  label('Plano de 7 dias'); days.forEach((t,i)=>txt('Dia '+(i+1)+':  '+t,10.5,ink,'normal',1.5)); y+=6;
+  page(30); doc.setDrawColor(...gold); doc.setLineWidth(0.4); doc.line(M,y,W-M,y); y+=7;
+  txt('Próximo passo: aprenda o Método A.C.V. completo no curso Atendimento que Vende, com scripts para WhatsApp e kit de prompts de IA. Acesse jonescarneiro.com',10.5,ink,'normal',2);
+  txt('Quer ajuda individual? Fale com Jones Carneiro no WhatsApp: (17) 99140-0301',10.5,ink,'bold',0);
+  const n=doc.getNumberOfPages(); for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(150,155,165); doc.text('Jones Carneiro · Venda é confiança! · página '+i+' de '+n,W/2,292,{align:'center'}); }
+  return doc;
+}
+function avisoPDF(html){ const m=$('#dl-msg'); m.hidden=false; m.innerHTML=html; }
+async function baixarPDF(){
+  const b=$('#print'); const old=b.textContent; b.disabled=true; b.textContent='Gerando o PDF…';
+  try{
+    await loadJsPDF();
+    const doc = montarPDF();
+    const fname = 'Diagnostico-'+clean(LAST.first).replace(/[^A-Za-z0-9]/g,'')+'.pdf';
+    const blob = doc.output('blob');
+    let file=null; try{ file=new File([blob],fname,{type:'application/pdf'}); }catch(e){}
+    if (file && navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], title:'Meu diagnóstico'}); b.textContent='PDF pronto ✓'; return; }catch(e){ if(e && e.name==='AbortError'){ b.textContent=old; return; } }
+    }
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+    b.textContent='PDF gerado ✓';
+    if (inApp) avisoPDF('O navegador do Instagram/Facebook pode bloquear o download. Se o PDF não abrir, toque nos <b>três pontinhos</b> no canto da tela e em <b>Abrir no navegador</b>, depois toque de novo em Baixar. Ou <a id="dl-wa" href="#">receba o resumo no WhatsApp</a>.');
+    else avisoPDF('Se o arquivo não abriu, <a href="'+url+'" target="_blank" rel="noopener">toque aqui para abrir o PDF</a> e use o botão de compartilhar para salvar.');
+    const dw=$('#dl-wa'); if(dw) dw.href=$('#r-wa').href;
+  }catch(e){
+    b.textContent=old;
+    avisoPDF('Não consegui gerar o PDF neste navegador. Tire um print desta página ou <a href="'+$('#r-wa').href+'">receba o resumo no WhatsApp</a>.');
+  }finally{ b.disabled=false; }
+}
+
 function renderResult(nome, r){
   const first = nome.split(' ')[0];
   $('#r-hello').textContent = 'Diagnóstico de ' + first;
@@ -494,6 +586,19 @@ function renderResult(nome, r){
   $('#r-wtitle').textContent = w.t; $('#r-wtext').textContent = w.p;
   const ul = $('#r-wtips'); ul.innerHTML=''; w.tips.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); });
 
+
+  // ramo
+  const rb = $('#r-ramo'); rb.innerHTML='';
+  const rm = ramoOf($('#ramo').value);
+  if (rm){
+    const d=document.createElement('div'); d.className='ramo';
+    d.innerHTML='<span class="label">No seu ramo</span><h3></h3><p></p><ul></ul><div class="script"><span>Mensagem pronta</span><div></div></div>';
+    d.querySelector('h3').textContent=rm.t; d.querySelector('p').textContent=rm.p;
+    rm.tips.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; d.querySelector('ul').appendChild(li); });
+    d.querySelector('.script div').textContent=rm.s;
+    rb.appendChild(d);
+  }
+
   // plano de ação
   const plan=$('#r-plan'); plan.innerHTML='';
   const order = Q.map((q,i)=>({q,i,v:ans[i]})).filter(x=>x.v<3).sort((a,b)=>a.v-b.v || ('ACV'.indexOf(a.q.s)-'ACV'.indexOf(b.q.s))).slice(0,5);
@@ -514,7 +619,8 @@ function renderResult(nome, r){
   const days=[W[ord[0]][0],W[ord[0]][1],W[ord[1]][0],W[ord[1]][1],W[ord[2]][0],'Chame 5 clientes que pararam de responder com a mensagem de retomada','Revise a semana: quantas conversas viraram venda? Defina a meta da próxima'];
   const wk=$('#r-week'); wk.innerHTML='';
   days.forEach((t,i)=>{ const d=document.createElement('div'); d.className='day'; d.innerHTML='<b></b><span></span>'; d.firstChild.textContent='DIA '+(i+1); d.lastChild.textContent=t; wk.appendChild(d); });
-  $('#print').onclick=()=>window.print();
+  LAST = {nome, r, order, days, rm, first};
+  $('#print').onclick=baixarPDF;
 
   // oferta IA (Alfa Consultoria)
   const pia = perfilIA(); const iaBox = $('#r-ia'); iaBox.innerHTML='';
