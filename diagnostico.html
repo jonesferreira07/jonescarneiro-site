@@ -344,22 +344,22 @@ const SB_KEY = 'sb_publishable_fE0esZqnM-aF3_dQlHcScw_XXMMiLH8';
 const JONES_WA = '5517991400301';
 
 const Q = [
-  {s:'A', t:'Quando um cliente novo te chama, em quanto tempo você costuma responder?', f:{"a": "Responda em até 5 minutos com uma boas-vindas pronta", "p": "Deixe esta mensagem salva e envie assim que o cliente chamar, mesmo que você só consiga atender direito depois.", "s": "Oi, [nome]! Que bom falar com você 😊 Já vou te ajudar. Me conta: o que você está procurando hoje?"}, o:[
+  {s:'A', t:'Em quanto tempo você responde um cliente novo?', f:{"a": "Responda em até 5 minutos com uma boas-vindas pronta", "p": "Deixe esta mensagem salva e envie assim que o cliente chamar, mesmo que você só consiga atender direito depois.", "s": "Oi, [nome]! Que bom falar com você 😊 Já vou te ajudar. Me conta: o que você está procurando hoje?"}, o:[
     'Quando dá, às vezes só no dia seguinte',
     'Depende do dia, não tenho um padrão',
     'Em até uma hora, na maioria das vezes',
     'Em poucos minutos, com uma mensagem de boas-vindas pronta']},
-  {s:'A', t:'O cliente abre a conversa com “quanto custa?”. O que você faz?', f:{"a": "Nunca mande só o preço", "p": "Preço sem contexto vira comparação. Acolha, faça uma pergunta e só então apresente o valor ligado ao que ele precisa.", "s": "Oi, [nome]! Te passo sim 😊 O valor depende do que você precisa: é para você ou para presente? Assim te indico a melhor opção."}, o:[
+  {s:'A', t:'O cliente pergunta “quanto custa?”. O que você faz?', f:{"a": "Nunca mande só o preço", "p": "Preço sem contexto vira comparação. Acolha, faça uma pergunta e só então apresente o valor ligado ao que ele precisa.", "s": "Oi, [nome]! Te passo sim 😊 O valor depende do que você precisa: é para você ou para presente? Assim te indico a melhor opção."}, o:[
     'Mando o preço e fico esperando a resposta',
     'Mando o preço junto com o catálogo',
     'Faço uma pergunta antes de passar o valor',
     'Acolho, entendo o que ele precisa e depois apresento o valor']},
-  {s:'C', t:'Antes de oferecer um produto ou serviço, você faz perguntas ao cliente?', f:{"a": "Use 3 perguntas antes de oferecer", "p": "1) Para que você precisa? 2) O que é mais importante para você nessa escolha? 3) Para quando você precisa? Com isso, a sua oferta fica certeira.", "s": ""}, o:[
+  {s:'C', t:'Você faz perguntas antes de oferecer o produto ou serviço?', f:{"a": "Use 3 perguntas antes de oferecer", "p": "1) Para que você precisa? 2) O que é mais importante para você nessa escolha? 3) Para quando você precisa? Com isso, a sua oferta fica certeira.", "s": ""}, o:[
     'Não, ofereço direto o que ele pediu',
     'Faço uma pergunta, no máximo',
     'Faço algumas, mas sem um roteiro',
     'Tenho as perguntas certas para entender a real necessidade']},
-  {s:'C', t:'O cliente para de responder no meio da conversa. E agora?', f:{"a": "Tenha uma mensagem de retomada útil", "p": "Não pergunte “e aí?”. Volte trazendo algo de valor: uma dica, uma foto, uma condição ou uma resposta a uma dúvida comum.", "s": "Oi, [nome]! Lembrei de você: [dica ou novidade útil]. Se ainda fizer sentido, te ajudo a escolher a melhor opção, combinado?"}, o:[
+  {s:'C', t:'O cliente parou de responder. O que você faz?', f:{"a": "Tenha uma mensagem de retomada útil", "p": "Não pergunte “e aí?”. Volte trazendo algo de valor: uma dica, uma foto, uma condição ou uma resposta a uma dúvida comum.", "s": "Oi, [nome]! Lembrei de você: [dica ou novidade útil]. Se ainda fizer sentido, te ajudo a escolher a melhor opção, combinado?"}, o:[
     'Deixo pra lá, se ele quiser ele volta',
     'Espero alguns dias e mando um “e aí?”',
     'Mando mensagem de novo, mas sem saber bem o que dizer',
@@ -369,21 +369,21 @@ const Q = [
     'Insisto que o preço é justo',
     'Explico o valor do que estou vendendo',
     'Entendo o que pesa para ele e mostro valor e formas de pagamento']},
-  {s:'V', t:'Como você acompanha os clientes que ainda não compraram?', f:{"a": "Monte uma lista de retornos com data", "p": "Todo cliente que não fechou entra numa lista com a data do próximo contato. Sem isso, as vendas ficam esquecidas.", "s": ""}, o:[
+  {s:'V', t:'Como você acompanha quem ainda não comprou?', f:{"a": "Monte uma lista de retornos com data", "p": "Todo cliente que não fechou entra numa lista com a data do próximo contato. Sem isso, as vendas ficam esquecidas.", "s": ""}, o:[
     'Não acompanho',
     'De cabeça, quando lembro',
     'Anotações soltas no caderno ou no celular',
     'Uma lista com data de retorno e lembretes para cada um']},
-  {s:'V', t:'Você sabe quanto vendeu no mês passado e quanto quer vender neste?', f:{"a": "Defina uma meta e acompanhe toda semana", "p": "Anote quanto vendeu no último mês, defina a meta deste mês e confira toda segunda-feira se está no ritmo.", "s": ""}, o:[
+  {s:'V', t:'Você sabe quanto vende e tem meta para o mês?', f:{"a": "Defina uma meta e acompanhe toda semana", "p": "Anote quanto vendeu no último mês, defina a meta deste mês e confira toda segunda-feira se está no ritmo.", "s": ""}, o:[
     'Não faço ideia',
     'Tenho uma noção, mas sem números',
     'Sei quanto vendi, mas não tenho meta',
     'Tenho meta e acompanho meus números toda semana']}
 ];
 const B = [
-  {s:'N', k:'equipe', t:'Quantas pessoas vendem ou atendem clientes no seu negócio?', o:['Só eu','De 2 a 5 pessoas','De 6 a 20 pessoas','Mais de 20 pessoas']},
-  {s:'N', k:'tempo', t:'Quanto tempo por dia vai em tarefas repetitivas? (responder as mesmas perguntas, orçamentos, planilhas, cobranças, relatórios)', o:['Menos de 30 minutos','De 30 minutos a 1 hora','De 1 a 3 horas','Mais de 3 horas']},
-  {s:'N', k:'ia', t:'Como você usa inteligência artificial no seu negócio hoje?', o:['Ainda não uso e nem sei por onde começar','Uso o ChatGPT de vez em quando','Uso no dia a dia, mas sem um processo','Já uso e quero automatizar mais coisas']}
+  {s:'N', k:'equipe', t:'Quantas pessoas atendem clientes no seu negócio?', o:['Só eu','De 2 a 5 pessoas','De 6 a 20 pessoas','Mais de 20 pessoas']},
+  {s:'N', k:'tempo', t:'Quanto tempo por dia você gasta com tarefas repetitivas (mensagens iguais, orçamentos, planilhas, cobranças)?', o:['Menos de 30 minutos','De 30 minutos a 1 hora','De 1 a 3 horas','Mais de 3 horas']},
+  {s:'N', k:'ia', t:'Você usa inteligência artificial no seu negócio?', o:['Ainda não uso e nem sei por onde começar','Uso o ChatGPT de vez em quando','Uso no dia a dia, mas sem um processo','Já uso e quero automatizar mais coisas']}
 ];
 const ALL = Q.concat(B);
 const STAGES = {A:'Acolher', C:'Conduzir', V:'Vender', N:'Seu negócio'};
