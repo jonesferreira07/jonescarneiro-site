@@ -151,6 +151,18 @@
   .day b{color:var(--gold2);font-size:13px;letter-spacing:.06em}
   .day span{color:#DDE2E8}
   .dl{margin-top:22px}
+  .ind{margin-top:22px;padding:24px 22px;border-radius:20px;border:1px solid rgba(212,169,79,.55);background:radial-gradient(120% 90% at 0% 0%,rgba(212,169,79,.18),rgba(212,169,79,0) 55%),var(--card)}
+  .ind h3{font-size:20px;line-height:1.25;margin:8px 0 6px}
+  .ind>p{color:#CBD2DB;font-size:15px}
+  .ind .pg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0 6px}
+  .ind .pg i{height:10px;border-radius:99px;background:var(--line)}
+  .ind .pg i.on{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+  .ind .cnt{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .ind .cnt b{color:var(--gold2)}
+  .ind .btns{display:grid;gap:10px}
+  .ind .link{font-size:13px;color:var(--muted);word-break:break-all;margin-top:12px}
+  .ind .rules{font-size:12.5px;color:#7E8895;margin-top:12px}
+  .won{margin-top:12px;padding:12px 14px;border-radius:12px;background:#1F3A2B;color:#E6F4EA;font-size:14.5px}
   .dl-msg{margin-top:10px;font-size:14px;color:#CBD2DB;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .dl-msg a{color:var(--gold2);font-weight:700}
   .ramo{margin-top:22px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
@@ -252,6 +264,15 @@
 </section>
 
 <!-- RESULT -->
+<section id="minhas" class="hide">
+  <div class="wrap res fade">
+    <span class="label">Programa de indicação</span>
+    <h2 style="margin-top:8px">Suas indicações</h2>
+    <div id="m-ind"></div>
+    <a class="ghost" href="/diagnostico" style="margin-top:14px">Fazer o diagnóstico</a>
+  </div>
+</section>
+
 <section id="result" class="hide">
   <div class="wrap res fade">
     <span class="label" id="r-hello">Seu diagnóstico</span>
@@ -288,6 +309,8 @@
     </div>
 
     <div class="dl"><button class="ghost" id="print" type="button">Baixar meu relatório em PDF</button><p class="dl-msg" id="dl-msg" hidden></p></div>
+
+    <div id="r-ind"></div>
 
     <div class="offer">
       <span class="label">Próximo passo</span>
@@ -410,10 +433,14 @@ const RAMO = [
 const ramoOf = v => RAMO.find(x => v && v.startsWith(x.k));
 
 const $ = s => document.querySelector(s);
-const show = id => { ['intro','quiz','form','result'].forEach(x => $('#'+x).classList.toggle('hide', x!==id)); window.scrollTo(0,0); };
+const show = id => { ['intro','quiz','form','result','minhas'].forEach(x => $('#'+x).classList.toggle('hide', x!==id)); window.scrollTo(0,0); };
 const ans = new Array(ALL.length).fill(null);
 let cur = 0;
 const params = new URLSearchParams(location.search);
+const RX = /^[a-z0-9]{6,12}$/;
+const REF = (params.get('ref')||'').toLowerCase(); const refBy = RX.test(REF) ? REF : null;
+const genCode = () => { const a='abcdefghjkmnpqrstuvwxyz23456789'; const v=new Uint8Array(7); (window.crypto||window.msCrypto).getRandomValues(v); return Array.from(v,x=>a[x%a.length]).join(''); };
+const SITE = 'https://jonescarneiro.com/diagnostico';
 const origem = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k=>params.get(k)?k.replace('utm_','')+'='+params.get(k):'').filter(Boolean).join('&').slice(0,200) || (()=>{ const ua=navigator.userAgent||''; const r=document.referrer||''; if(/Instagram/i.test(ua)||/instagram\.com/.test(r)) return 'instagram'; if(/FBAN|FBAV/i.test(ua)||/facebook\.com/.test(r)) return 'facebook'; if(/WhatsApp/i.test(ua)||/whatsapp/.test(r)) return 'whatsapp'; try{ return r ? 'ref='+new URL(r).hostname : 'direto'; }catch(e){ return 'direto'; } })();
 
 function renderQ(){
@@ -473,6 +500,9 @@ $('#wa').addEventListener('input', e => {
   e.target.value = d.length>6 ? `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}` : d.length>2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
 });
 
+const MINHAS = (params.get('indicacoes')||'').toLowerCase();
+if (RX.test(MINHAS)){ let nm=''; try{ const s=JSON.parse(localStorage.getItem('alfa_ref')||'{}'); if(s.code===MINHAS) nm=(s.nome||'').split(' ')[0]; }catch(e){} blocoIndicacao($('#m-ind'), MINHAS, nm); show('minhas'); }
+
 $('#start').addEventListener('click', () => { cur=0; show('quiz'); renderQ(); });
 $('#back').addEventListener('click', () => { if (cur>0){ cur--; renderQ(); } else show('intro'); });
 
@@ -487,9 +517,15 @@ $('#lead').addEventListener('submit', async e => {
   const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Calculando… ';
   const r = scores();
   const payload = {nome, whatsapp:wa, ramo:$('#ramo').value||null, nota_total:r.total, nota_acolher:r.p.A, nota_conduzir:r.p.C, nota_vender:r.p.V, nivel:r.lvl.n, ponto_fraco:STAGES[r.weak], respostas:ans, origem, consentimento:true, equipe:B[0].o[ans[10]], tempo_repetitivo:B[1].o[ans[11]], uso_ia:B[2].o[ans[12]], onde_dados:B[3].o[ans[13]], objetivo:B[4].o[ans[14]], perfil_ia:perfilIA()};
+  payload.ref_code = genCode(); payload.indicado_por = refBy;
   try{
-    await fetch(SB_URL+'/rest/v1/diagnostico_leads', {method:'POST', headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'}, body:JSON.stringify(payload)});
-  }catch(err){}
+    const send = () => fetch(SB_URL+'/rest/v1/diagnostico_leads', {method:'POST', headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'}, body:JSON.stringify(payload)});
+    let res = await send();
+    if (res.status===409){ payload.ref_code = genCode(); res = await send(); }
+    if (res.ok){ try{ localStorage.setItem('alfa_ref', JSON.stringify({code:payload.ref_code, nome})); }catch(e){} }
+    else payload.ref_code = null;
+  }catch(err){ payload.ref_code = null; }
+  CODE = payload.ref_code;
   try{ window.fbq && fbq('track','Lead'); }catch(err){}
   renderResult(nome, r);
 });
@@ -562,6 +598,37 @@ async function baixarPDF(){
     b.textContent=old;
     avisoPDF('Não consegui gerar o PDF neste navegador. Tire um print desta página ou <a href="'+$('#r-wa').href+'">receba o resumo no WhatsApp</a>.');
   }finally{ b.disabled=false; }
+}
+
+
+let CODE = null;
+async function contarIndicacoes(code){
+  try{ const r = await fetch(SB_URL+'/rest/v1/rpc/diagnostico_indicacoes',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({code})}); if(!r.ok) return null; return await r.json(); }catch(e){ return null; }
+}
+async function blocoIndicacao(box, code, primeiro){
+  box.innerHTML=''; if(!code) return;
+  const link = SITE+'?ref='+code;
+  const texto = 'Fiz um diagnóstico gratuito do meu atendimento e descobri onde estou perdendo vendas. Leva 3 minutos e você recebe um plano de ação: '+link;
+  const d=document.createElement('div'); d.className='ind';
+  d.innerHTML='<span class="label">Indique e ganhe</span><h3>Indique 5 pessoas e ganhe o curso Atendimento que Vende</h3><p>Compartilhe o seu link com quem vende. A cada 5 pessoas diferentes que fizerem o diagnóstico por ele, você ganha o curso completo (valor R$37).</p><div class="pg"><i></i><i></i><i></i><i></i><i></i></div><div class="cnt">Carregando suas indicações…</div><div class="btns"><a class="cta" id="i-wa" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><button class="ghost" type="button" id="i-share">Compartilhar em outro app</button><button class="ghost" type="button" id="i-copy">Copiar meu link</button></div><div class="link"></div><p class="rules">Vale cada pessoa diferente (WhatsApp diferente) que completar o diagnóstico pelo seu link. Para acompanhar depois, guarde este endereço: </p>';
+  d.querySelector('.link').textContent=link;
+  const acomp = SITE+'?indicacoes='+code;
+  const ra=document.createElement('a'); ra.href=acomp; ra.textContent=acomp.replace('https://',''); ra.style.color='var(--gold2)'; d.querySelector('.rules').appendChild(ra);
+  d.querySelector('#i-wa').href='https://wa.me/?text='+encodeURIComponent(texto);
+  const sh=d.querySelector('#i-share');
+  if(navigator.share) sh.addEventListener('click',()=>navigator.share({title:'Diagnóstico gratuito de atendimento',text:texto.replace(link,'').trim(),url:link}).catch(()=>{}));
+  else sh.remove();
+  const cp=d.querySelector('#i-copy');
+  cp.addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(link); cp.textContent='Link copiado ✓'; }catch(e){ cp.textContent='Selecione o link abaixo e copie'; } });
+  box.appendChild(d);
+  const n = await contarIndicacoes(code);
+  const cnt=d.querySelector('.cnt');
+  if(n===null){ cnt.textContent='Compartilhe o seu link: cada diagnóstico feito por ele conta para você.'; return; }
+  const ganhos=Math.floor(n/5), atual=n%5;
+  d.querySelectorAll('.pg i').forEach((x,i)=>x.classList.toggle('on', i<(ganhos&&atual===0?5:atual)));
+  cnt.innerHTML=''; const b=document.createElement('b'); b.textContent=n; cnt.append(b, document.createTextNode(n===1?' pessoa já fez o diagnóstico pelo seu link':' pessoas já fizeram o diagnóstico pelo seu link'));
+  if(ganhos>0){ const w=document.createElement('div'); w.className='won'; w.textContent='Parabéns'+(primeiro?', '+primeiro:'')+'! Você já ganhou o curso Atendimento que Vende. O Jones Carneiro vai te mandar o acesso pelo WhatsApp.'+(atual?' Faltam '+(5-atual)+' para o próximo.':''); cnt.after(w); }
+  else cnt.append(document.createTextNode(' · faltam '+(5-atual)+' para ganhar o curso'));
 }
 
 function renderResult(nome, r){
@@ -642,6 +709,7 @@ function renderResult(nome, r){
   const msg = `Oi, Jones! Fiz o diagnóstico do meu atendimento.\nMinha nota: ${r.total}/100 (${r.lvl.n})\nAcolher ${r.p.A} · Conduzir ${r.p.C} · Vender ${r.p.V}\nQuero melhorar em: ${STAGES[r.weak]}`;
   $('#r-wa').href = 'https://wa.me/'+JONES_WA+'?text='+encodeURIComponent(msg);
   const buy = $('#buy'); const u = new URL(buy.href); u.searchParams.set('utm_source','diagnostico'); u.searchParams.set('utm_content', 'fraco-'+STAGES[r.weak].toLowerCase()); buy.href = u.href;
+  blocoIndicacao($('#r-ind'), CODE, first);
   show('result');
   const total = r.total; let n=0; const el=$('#r-total');
   const step = () => { n = Math.min(total, n + Math.max(1, Math.round(total/30))); el.textContent=n; if(n<total) requestAnimationFrame(step); };

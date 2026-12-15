@@ -27,7 +27,7 @@
   .btn.full{width:100%;padding:15px}
   .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--text);font-weight:700}
   .err{color:var(--red);font-size:13.5px;margin-top:10px;min-height:20px}
-  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
   .kpi{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
   .kpi b{display:block;font-size:26px;font-weight:800}
   .kpi small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -42,6 +42,10 @@
   .chip{font-size:12px;padding:3px 8px;border-radius:7px;background:#1C232B;color:#CBD2DB;white-space:nowrap}
   .chip.w{background:rgba(229,130,107,.15);color:#F2B4A5}
   .chip.ia{background:linear-gradient(180deg,#F0CF7A,#D4A94F);color:#1A1407;font-weight:700}
+  .chip.ref{background:rgba(76,195,138,.14);color:#8FE0B5}
+  .chip.gift{background:linear-gradient(180deg,#F0CF7A,#D4A94F);color:#1A1407;font-weight:800}
+  .wa.gift{background:linear-gradient(180deg,#F0CF7A,#D4A94F);color:#1A1407}
+  .mk{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
   .wa.ia{background:linear-gradient(180deg,#F0CF7A,#D4A94F);color:#1A1407}
   .scores{display:flex;gap:14px;align-items:center}
   .tot{font-size:26px;font-weight:800;min-width:56px}
@@ -55,7 +59,7 @@
   .wa{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:10px;background:var(--wa);color:#06260F;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
   .wa svg{width:16px;height:16px}
   .empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
-  @media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:1fr}.act{justify-content:space-between}}
+  @media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.act{flex-wrap:wrap}.lead{grid-template-columns:1fr}.act{justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -76,12 +80,14 @@
       <div class="kpi"><b id="k-novo">0</b><small>A abordar</small></div>
       <div class="kpi"><b id="k-comprou">0</b><small>Compraram</small></div>
       <div class="kpi"><b id="k-ia">0</b><small>Perfil para IA</small></div>
+      <div class="kpi"><b id="k-gift">0</b><small>Prêmios a liberar</small></div>
     </div>
     <div class="tools">
       <input id="q" placeholder="Buscar por nome ou WhatsApp">
       <select id="fs"><option value="">Todos os status</option><option>novo</option><option>abordado</option><option>comprou</option><option>sem interesse</option></select>
       <select id="fw"><option value="">Todos os pontos fracos</option><option>Acolher</option><option>Conduzir</option><option>Vender</option></select>
       <select id="fi"><option value="">Todo perfil de IA</option><option value="alto">IA: alto</option><option value="medio">IA: médio</option><option value="baixo">IA: baixo</option></select>
+      <select id="fr"><option value="">Indicações: todos</option><option value="premio">Prêmio a liberar</option><option value="indicou">Quem indicou alguém</option><option value="indicado">Quem veio por indicação</option></select>
       <button class="btn ghost" id="csv">Baixar CSV</button>
       <button class="btn ghost" id="reload">Atualizar</button>
     </div>
@@ -123,11 +129,22 @@ function msgIA(r){
   const t = (r.tempo_repetitivo||'').toLowerCase();
   return `Oi, ${n}! Aqui é o Jones Carneiro, da Alfa Consultoria Comercial 😊 Vi no seu diagnóstico que ${t ? 'você gasta '+t+' por dia com tarefas repetitivas' : 'o seu negócio tem perfil para usar IA'}. Hoje eu ajudo empresas a implantar inteligência artificial nos processos comerciais e de gestão. Topa uma conversa rápida de 15 minutos para eu te mostrar o que dá para automatizar aí?`;
 }
+let IND = {}, BYCODE = {};
+function calcInd(){
+  IND={}; BYCODE={};
+  rows.forEach(r=>{ if(r.ref_code) BYCODE[r.ref_code]=r; });
+  rows.forEach(r=>{ const p = r.indicado_por && BYCODE[r.indicado_por]; if(p && p.whatsapp!==r.whatsapp){ (IND[p.id] = IND[p.id] || new Set()).add(r.whatsapp); } });
+}
+const nInd = r => IND[r.id] ? IND[r.id].size : 0;
+const premioPendente = r => nInd(r)>=5 && !r.premio_liberado;
+function msgPremio(r){ const n=r.nome.split(' ')[0]; return `Oi, ${n}! Aqui é o Jones Carneiro 🎉 ${nInd(r)} pessoas já fizeram o diagnóstico pelo seu link, e você ganhou o curso *Atendimento que Vende*! Vou te mandar o acesso por aqui. Obrigado pela confiança!`; }
 function filtered(){
-  const q=$('#q').value.trim().toLowerCase(), fs=$('#fs').value, fw=$('#fw').value, fi=$('#fi').value;
-  return rows.filter(r=>(!q||r.nome.toLowerCase().includes(q)||r.whatsapp.includes(q.replace(/\D/g,'')||'§'))&&(!fs||r.status===fs)&&(!fw||r.ponto_fraco===fw)&&(!fi||r.perfil_ia===fi));
+  const q=$('#q').value.trim().toLowerCase(), fs=$('#fs').value, fw=$('#fw').value, fi=$('#fi').value, fr=$('#fr').value;
+  return rows.filter(r=>(!q||r.nome.toLowerCase().includes(q)||r.whatsapp.includes(q.replace(/\D/g,'')||'§'))&&(!fs||r.status===fs)&&(!fw||r.ponto_fraco===fw)&&(!fi||r.perfil_ia===fi)&&(!fr||(fr==='premio'?premioPendente(r):fr==='indicou'?nInd(r)>0:!!(r.indicado_por&&BYCODE[r.indicado_por]))));
 }
 function render(){
+  calcInd();
+  $('#k-gift').textContent=rows.filter(premioPendente).length;
   $('#k-total').textContent=rows.length;
   $('#k-novo').textContent=rows.filter(r=>r.status==='novo').length;
   $('#k-comprou').textContent=rows.filter(r=>r.status==='comprou').length;
@@ -143,7 +160,7 @@ function render(){
     el.querySelector('.nm').textContent=r.nome;
     el.querySelector('.meta').textContent=fmtWa(r.whatsapp)+' · '+fmtDate(r.created_at);
     const chips=el.querySelector('.chips');
-    [[r.perfil_ia==='alto'?'✦ IA: perfil alto':r.perfil_ia==='medio'?'✦ IA: perfil médio':'', 'ia'],[r.ponto_fraco?'Fraco: '+r.ponto_fraco:'', 'w'],[r.equipe?'Equipe: '+r.equipe:'',''],[r.tempo_repetitivo?'Repetitivo: '+r.tempo_repetitivo:'',''],[r.objetivo?'Objetivo: '+r.objetivo:'',''],[r.onde_dados?'Dados: '+r.onde_dados:'',''],[r.nivel,''],[r.ramo||'',''],[r.origem&&r.origem!=='direto'?r.origem:'','']].forEach(([t,c])=>{ if(!t) return; const s=document.createElement('span'); s.className='chip '+c; s.textContent=t; chips.appendChild(s); });
+    [[r.perfil_ia==='alto'?'✦ IA: perfil alto':r.perfil_ia==='medio'?'✦ IA: perfil médio':'', 'ia'],[r.ponto_fraco?'Fraco: '+r.ponto_fraco:'', 'w'],[r.equipe?'Equipe: '+r.equipe:'',''],[r.tempo_repetitivo?'Repetitivo: '+r.tempo_repetitivo:'',''],[r.objetivo?'Objetivo: '+r.objetivo:'',''],[r.onde_dados?'Dados: '+r.onde_dados:'',''],[r.nivel,''],[r.ramo||'',''],[r.origem&&r.origem!=='direto'?r.origem:'',''],[nInd(r)?'Indicou '+nInd(r)+(nInd(r)>=5?' · ganhou o curso':''):'', nInd(r)>=5&&!r.premio_liberado?'gift':'ref'],[r.premio_liberado?'Curso liberado ✓':'','ref'],[r.indicado_por&&BYCODE[r.indicado_por]?'Indicado por '+BYCODE[r.indicado_por].nome:'','ref']].forEach(([t,c])=>{ if(!t) return; const s=document.createElement('span'); s.className='chip '+c; s.textContent=t; chips.appendChild(s); });
     el.querySelector('.tot').innerHTML=''; const tb=document.createElement('span'); tb.textContent=r.nota_total; el.querySelector('.tot').append(tb); const sm=document.createElement('small'); sm.textContent='/100'; el.querySelector('.tot').append(sm);
     const mini=el.querySelector('.mini');
     [['A',r.nota_acolher],['C',r.nota_conduzir],['V',r.nota_vender]].forEach(([k,v])=>{ const d=document.createElement('div'); d.innerHTML='<span></span><i><b></b></i><span></span>'; d.children[0].textContent=k; d.querySelector('b').style.cssText=`width:${v}%;background:${col(v)}`; d.children[2].textContent=v; mini.appendChild(d); });
@@ -157,15 +174,22 @@ function render(){
       b2.addEventListener('click', async()=>{ if(r.status==='novo'){ try{ await rpc('diagnostico_status',{senha:pw,lead:r.id,novo_status:'abordado'}); r.status='abordado'; setTimeout(render,400);}catch(e){} } });
     }
     a.addEventListener('click', async()=>{ if(r.status==='novo'){ try{ await rpc('diagnostico_status',{senha:pw,lead:r.id,novo_status:'abordado'}); r.status='abordado'; setTimeout(render,400);}catch(e){} } });
+    if(nInd(r)>=5){
+      const act=el.querySelector('.act');
+      if(!r.premio_liberado){ const g=a.cloneNode(true); g.classList.add('gift'); g.lastChild.textContent='Enviar prêmio'; g.href='https://wa.me/'+r.whatsapp+'?text='+encodeURIComponent(msgPremio(r)); act.appendChild(g); }
+      const mk=document.createElement('button'); mk.className='mk'; mk.type='button'; mk.textContent=r.premio_liberado?'Desmarcar curso':'Marcar curso liberado';
+      mk.addEventListener('click', async()=>{ try{ await rpc('diagnostico_premio',{senha:pw,lead:r.id,liberado:!r.premio_liberado}); r.premio_liberado=!r.premio_liberado; render(); }catch(e){ alert('Não foi possível salvar.'); } });
+      act.appendChild(mk);
+    }
     list.appendChild(el);
   });
 }
-['#q','#fs','#fw','#fi'].forEach(s=>$(s).addEventListener('input',render));
+['#q','#fs','#fw','#fi','#fr'].forEach(s=>$(s).addEventListener('input',render));
 $('#reload').addEventListener('click',()=>load().catch(()=>{}));
 $('#csv').addEventListener('click',()=>{
-  const head=['data','nome','whatsapp','ramo','nota_total','acolher','conduzir','vender','nivel','ponto_fraco','equipe','tempo_repetitivo','uso_ia','onde_dados','objetivo','perfil_ia','status','origem'];
+  const head=['data','nome','whatsapp','ramo','nota_total','acolher','conduzir','vender','nivel','ponto_fraco','equipe','tempo_repetitivo','uso_ia','onde_dados','objetivo','perfil_ia','status','origem','codigo_indicacao','indicado_por','indicacoes','premio_liberado'];
   const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[head.join(';')].concat(filtered().map(r=>[fmtDate(r.created_at),r.nome,r.whatsapp,r.ramo,r.nota_total,r.nota_acolher,r.nota_conduzir,r.nota_vender,r.nivel,r.ponto_fraco,r.equipe,r.tempo_repetitivo,r.uso_ia,r.onde_dados,r.objetivo,r.perfil_ia,r.status,r.origem].map(esc).join(';')));
+  const lines=[head.join(';')].concat(filtered().map(r=>[fmtDate(r.created_at),r.nome,r.whatsapp,r.ramo,r.nota_total,r.nota_acolher,r.nota_conduzir,r.nota_vender,r.nivel,r.ponto_fraco,r.equipe,r.tempo_repetitivo,r.uso_ia,r.onde_dados,r.objetivo,r.perfil_ia,r.status,r.origem,r.ref_code,r.indicado_por&&BYCODE[r.indicado_por]?BYCODE[r.indicado_por].nome:r.indicado_por,nInd(r),r.premio_liberado?'sim':'não'].map(esc).join(';')));
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='leads-diagnostico.csv'; a.click();
 });
