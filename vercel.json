@@ -13,16 +13,5 @@
       "source": "/obrigado-atendimento",
       "destination": "/obrigado"
     }
-  ],
-  "headers": [
-    {
-      "source": "/fb-(capa|perfil).png",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
-    }
   ]
 }
