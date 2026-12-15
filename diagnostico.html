@@ -6,9 +6,9 @@
 <title>Diagnóstico gratuito do seu atendimento — Jones Carneiro</title>
 <meta name="description" content="Descubra em 2 minutos a nota do seu atendimento em cada etapa do Método A.C.V. e o que está fazendo você perder vendas.">
 <meta property="og:title" content="Diagnóstico gratuito do seu atendimento">
-<meta property="og:description" content="15 perguntas, 3 minutos: descubra sua nota em Acolher, Conduzir e Vender.">
+<meta property="og:description" content="10 perguntas, 2 minutos: descubra sua nota em Acolher, Conduzir e Vender.">
 <meta property="og:url" content="https://jonescarneiro.com/diagnostico">
-<meta property="og:image" content="https://jonescarneiro.com/og-diagnostico.jpg">
+<meta property="og:image" content="https://jonescarneiro.com/og-diagnostico.jpg?v=10">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -212,10 +212,10 @@
   <div class="wrap intro-body">
     <span class="label">Diagnóstico gratuito</span>
     <h1>Seu atendimento está <span class="g">vendendo ou espantando</span> clientes?</h1>
-    <p class="lead">Responda 15 perguntas rápidas e descubra a <b>nota do seu atendimento</b> em cada etapa do Método A.C.V., e o ponto exato onde você está perdendo vendas.</p>
+    <p class="lead">Responda 10 perguntas rápidas e descubra a <b>nota do seu atendimento</b> em cada etapa do Método A.C.V., e o ponto exato onde você está perdendo vendas.</p>
     <div class="facts">
-      <div><b>15</b><small>perguntas</small></div>
-      <div><b>3 min</b><small>para responder</small></div>
+      <div><b>10</b><small>perguntas</small></div>
+      <div><b>2 min</b><small>para responder</small></div>
       <div><b>100%</b><small>gratuito</small></div>
     </div>
     <div class="acv"><span><i>A</i>Acolher</span><span><i>C</i>Conduzir</span><span><i>V</i>Vender</span></div>
@@ -354,21 +354,11 @@ const Q = [
     'Mando o preço junto com o catálogo',
     'Faço uma pergunta antes de passar o valor',
     'Acolho, entendo o que ele precisa e depois apresento o valor']},
-  {s:'A', t:'Você chama o cliente pelo nome e lembra das conversas anteriores?', f:{"a": "Crie uma ficha simples de cada cliente", "p": "Anote nome, o que comprou, preferências e a data da última conversa. Cliente que se sente lembrado compra de novo.", "s": ""}, o:[
-    'Quase nunca',
-    'Às vezes, quando lembro',
-    'Quase sempre',
-    'Sempre, e anoto as preferências de cada cliente']},
   {s:'C', t:'Antes de oferecer um produto ou serviço, você faz perguntas ao cliente?', f:{"a": "Use 3 perguntas antes de oferecer", "p": "1) Para que você precisa? 2) O que é mais importante para você nessa escolha? 3) Para quando você precisa? Com isso, a sua oferta fica certeira.", "s": ""}, o:[
     'Não, ofereço direto o que ele pediu',
     'Faço uma pergunta, no máximo',
     'Faço algumas, mas sem um roteiro',
     'Tenho as perguntas certas para entender a real necessidade']},
-  {s:'C', t:'Na hora de apresentar a sua solução, você normalmente…', f:{"a": "Conecte o benefício ao que o cliente disse", "p": "Troque “esse produto tem X” por “como você me disse que precisa de Y, esse aqui resolve porque X”.", "s": "Pelo que você me contou, [necessidade], eu indicaria [produto], porque [benefício ligado à necessidade]. Faz sentido para você?"}, o:[
-    'Mando foto e preço',
-    'Falo das características do produto',
-    'Falo dos benefícios de forma geral',
-    'Ligo cada benefício ao que o cliente me contou']},
   {s:'C', t:'O cliente para de responder no meio da conversa. E agora?', f:{"a": "Tenha uma mensagem de retomada útil", "p": "Não pergunte “e aí?”. Volte trazendo algo de valor: uma dica, uma foto, uma condição ou uma resposta a uma dúvida comum.", "s": "Oi, [nome]! Lembrei de você: [dica ou novidade útil]. Se ainda fizer sentido, te ajudo a escolher a melhor opção, combinado?"}, o:[
     'Deixo pra lá, se ele quiser ele volta',
     'Espero alguns dias e mando um “e aí?”',
@@ -379,11 +369,6 @@ const Q = [
     'Insisto que o preço é justo',
     'Explico o valor do que estou vendendo',
     'Entendo o que pesa para ele e mostro valor e formas de pagamento']},
-  {s:'V', t:'E quando ele responde “vou pensar”?', f:{"a": "Descubra a dúvida real e marque o próximo contato", "p": "“Vou pensar” quase sempre esconde uma dúvida. Pergunte com leveza e já combine quando vai chamar de novo.", "s": "Claro, [nome], decisão boa é decisão tranquila! Ficou alguma dúvida que eu possa responder agora? Posso te chamar [dia] para ver o que você decidiu?"}, o:[
-    'Digo “tudo bem” e fico esperando',
-    'Insisto mais um pouco para fechar',
-    'Combino de chamar de novo depois',
-    'Descubro a dúvida real e já marco o próximo contato']},
   {s:'V', t:'Como você acompanha os clientes que ainda não compraram?', f:{"a": "Monte uma lista de retornos com data", "p": "Todo cliente que não fechou entra numa lista com a data do próximo contato. Sem isso, as vendas ficam esquecidas.", "s": ""}, o:[
     'Não acompanho',
     'De cabeça, quando lembro',
@@ -398,9 +383,7 @@ const Q = [
 const B = [
   {s:'N', k:'equipe', t:'Quantas pessoas vendem ou atendem clientes no seu negócio?', o:['Só eu','De 2 a 5 pessoas','De 6 a 20 pessoas','Mais de 20 pessoas']},
   {s:'N', k:'tempo', t:'Quanto tempo por dia vai em tarefas repetitivas? (responder as mesmas perguntas, orçamentos, planilhas, cobranças, relatórios)', o:['Menos de 30 minutos','De 30 minutos a 1 hora','De 1 a 3 horas','Mais de 3 horas']},
-  {s:'N', k:'ia', t:'Como você usa inteligência artificial no seu negócio hoje?', o:['Ainda não uso e nem sei por onde começar','Uso o ChatGPT de vez em quando','Uso no dia a dia, mas sem um processo','Já uso e quero automatizar mais coisas']},
-  {s:'N', k:'dados', t:'Onde ficam hoje as informações dos seus clientes e das suas vendas?', o:['Na cabeça e nas conversas do WhatsApp','Num caderno ou no bloco de notas','Numa planilha','Num sistema ou CRM']},
-  {s:'N', k:'objetivo', t:'Qual é o seu principal objetivo para os próximos 3 meses?', o:['Atrair mais clientes','Vender mais para quem já é cliente','Organizar a rotina e ganhar tempo','Montar ou melhorar uma equipe de vendas']}
+  {s:'N', k:'ia', t:'Como você usa inteligência artificial no seu negócio hoje?', o:['Ainda não uso e nem sei por onde começar','Uso o ChatGPT de vez em quando','Uso no dia a dia, mas sem um processo','Já uso e quero automatizar mais coisas']}
 ];
 const ALL = Q.concat(B);
 const STAGES = {A:'Acolher', C:'Conduzir', V:'Vender', N:'Seu negócio'};
@@ -483,13 +466,11 @@ function scores(){
 }
 
 function perfilIA(){
-  const e=ans[10], t=ans[11], u=ans[12];
+  const e=ans[7], t=ans[8], u=ans[9];
   let p = 0;
   p += e>=2 ? 2 : e===1 ? 1 : 0;
   p += t>=3 ? 2 : t===2 ? 1 : 0;
   p += u>=2 ? 1 : 0;
-  p += ans[13]>=2 ? 1 : 0;
-  p += ans[14]>=2 ? 1 : 0;
   return p>=3 ? 'alto' : p===2 ? 'medio' : 'baixo';
 }
 
@@ -516,7 +497,7 @@ $('#lead').addEventListener('submit', async e => {
   if (!$('#ok').checked){ $('#ok').focus(); return; }
   const btn = $('#send'); btn.disabled = true; btn.firstChild.textContent = 'Calculando… ';
   const r = scores();
-  const payload = {nome, whatsapp:wa, ramo:$('#ramo').value||null, nota_total:r.total, nota_acolher:r.p.A, nota_conduzir:r.p.C, nota_vender:r.p.V, nivel:r.lvl.n, ponto_fraco:STAGES[r.weak], respostas:ans, origem, consentimento:true, equipe:B[0].o[ans[10]], tempo_repetitivo:B[1].o[ans[11]], uso_ia:B[2].o[ans[12]], onde_dados:B[3].o[ans[13]], objetivo:B[4].o[ans[14]], perfil_ia:perfilIA()};
+  const payload = {nome, whatsapp:wa, ramo:$('#ramo').value||null, nota_total:r.total, nota_acolher:r.p.A, nota_conduzir:r.p.C, nota_vender:r.p.V, nivel:r.lvl.n, ponto_fraco:STAGES[r.weak], respostas:ans, origem, consentimento:true, equipe:B[0].o[ans[7]], tempo_repetitivo:B[1].o[ans[8]], uso_ia:B[2].o[ans[9]], onde_dados:null, objetivo:null, perfil_ia:perfilIA()};
   payload.ref_code = genCode(); payload.indicado_por = refBy;
   try{
     const send = () => fetch(SB_URL+'/rest/v1/diagnostico_leads', {method:'POST', headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'}, body:JSON.stringify(payload)});
@@ -608,7 +589,7 @@ async function contarIndicacoes(code){
 async function blocoIndicacao(box, code, primeiro){
   box.innerHTML=''; if(!code) return;
   const link = SITE+'?ref='+code;
-  const texto = 'Fiz um diagnóstico gratuito do meu atendimento e descobri onde estou perdendo vendas. Leva 3 minutos e você recebe um plano de ação: '+link;
+  const texto = 'Fiz um diagnóstico gratuito do meu atendimento e descobri onde estou perdendo vendas. Leva 2 minutos e você recebe um plano de ação: '+link;
   const d=document.createElement('div'); d.className='ind';
   d.innerHTML='<span class="label">Indique e ganhe</span><h3>Indique 5 pessoas e ganhe o curso Atendimento que Vende</h3><p>Compartilhe o seu link com quem vende. A cada 5 pessoas diferentes que fizerem o diagnóstico por ele, você ganha o curso completo (valor R$37).</p><div class="pg"><i></i><i></i><i></i><i></i><i></i></div><div class="cnt">Carregando suas indicações…</div><div class="btns"><a class="cta" id="i-wa" target="_blank" rel="noopener">Compartilhar no WhatsApp</a><button class="ghost" type="button" id="i-share">Compartilhar em outro app</button><button class="ghost" type="button" id="i-copy">Copiar meu link</button></div><div class="link"></div><p class="rules">Vale cada pessoa diferente (WhatsApp diferente) que completar o diagnóstico pelo seu link. Para acompanhar depois, guarde este endereço: </p>';
   d.querySelector('.link').textContent=link;
@@ -692,20 +673,20 @@ function renderResult(nome, r){
   // oferta IA (Alfa Consultoria)
   const pia = perfilIA(); const iaBox = $('#r-ia'); iaBox.innerHTML='';
   if (pia !== 'baixo'){
-    const horas = B[1].o[ans[11]].toLowerCase();
+    const horas = B[1].o[ans[8]].toLowerCase();
     const d=document.createElement('div'); d.className='ia';
     d.innerHTML='<span class="tag">✦ Seu negócio tem perfil para IA</span><h3></h3><p></p><ul><li>Atendimento e follow-up com IA no WhatsApp, sem perder o tom humano</li><li>Orçamentos, relatórios e controles que se fazem sozinhos</li><li>Indicadores comerciais e de gestão em um só lugar</li></ul><a class="cta" target="_blank" rel="noopener">Quero conversar sobre IA no meu negócio</a><p class="by">Implantação de IA em processos comerciais e de gestão · Alfa Consultoria Comercial</p>';
-    d.querySelector('h3').textContent = ans[10]>=1 ? 'Sua equipe pode vender mais com IA trabalhando junto' : 'A IA pode fazer o trabalho repetitivo por você';
+    d.querySelector('h3').textContent = ans[7]>=1 ? 'Sua equipe pode vender mais com IA trabalhando junto' : 'A IA pode fazer o trabalho repetitivo por você';
     d.querySelector('p').textContent = 'Você contou que gasta '+horas+' por dia com tarefas repetitivas. Boa parte disso pode ser automatizada com inteligência artificial configurada para o seu negócio, liberando tempo para vender.';
-    const m = `Oi, Jones! Fiz o diagnóstico e quero saber sobre a implantação de IA no meu negócio.\nEquipe: ${B[0].o[ans[10]]}\nTarefas repetitivas: ${B[1].o[ans[11]]}\nUso de IA hoje: ${B[2].o[ans[12]]}\nObjetivo: ${B[4].o[ans[14]]}`;
+    const m = `Oi, Jones! Fiz o diagnóstico e quero saber sobre a implantação de IA no meu negócio.\nEquipe: ${B[0].o[ans[7]]}\nTarefas repetitivas: ${B[1].o[ans[8]]}\nUso de IA hoje: ${B[2].o[ans[9]]}`;
     d.querySelector('a').href='https://wa.me/'+JONES_WA+'?text='+encodeURIComponent(m);
     iaBox.appendChild(d);
   }
   // extras
   const ex = $('#r-extras'); ex.innerHTML='';
   const addExtra = (title, text, link, label) => { const d=document.createElement('div'); d.className='extra'; d.innerHTML='<b></b><p></p><a></a>'; d.querySelector('b').textContent=title; d.querySelector('p').textContent=text; const a=d.querySelector('a'); a.href=link; a.textContent=label+' →'; ex.appendChild(d); };
-  if (ans[8] <= 1) addExtra('Você está esquecendo clientes que iam comprar', 'Sem data de retorno, quem disse “vou pensar” acaba comprando de outra pessoa. O OrganizAÍ lembra você de cada cliente na hora certa.', 'https://organizaipp.com', 'Conhecer o OrganizAÍ');
-  if (ans[9] <= 1) addExtra('Sem metas, as vendas ficam no improviso', 'Na Operação Vendas no Controle você define metas, acompanha indicadores e monta uma rotina comercial com acompanhamento individualizado.', 'https://wa.me/'+JONES_WA+'?text='+encodeURIComponent('Oi, Jones! Fiz o diagnóstico e quero saber mais sobre a Operação Vendas no Controle.'), 'Quero saber mais');
+  if (ans[5] <= 1) addExtra('Você está esquecendo clientes que iam comprar', 'Sem data de retorno, quem disse “vou pensar” acaba comprando de outra pessoa. O OrganizAÍ lembra você de cada cliente na hora certa.', 'https://organizaipp.com', 'Conhecer o OrganizAÍ');
+  if (ans[6] <= 1) addExtra('Sem metas, as vendas ficam no improviso', 'Na Operação Vendas no Controle você define metas, acompanha indicadores e monta uma rotina comercial com acompanhamento individualizado.', 'https://wa.me/'+JONES_WA+'?text='+encodeURIComponent('Oi, Jones! Fiz o diagnóstico e quero saber mais sobre a Operação Vendas no Controle.'), 'Quero saber mais');
   const msg = `Oi, Jones! Fiz o diagnóstico do meu atendimento.\nMinha nota: ${r.total}/100 (${r.lvl.n})\nAcolher ${r.p.A} · Conduzir ${r.p.C} · Vender ${r.p.V}\nQuero melhorar em: ${STAGES[r.weak]}`;
   $('#r-wa').href = 'https://wa.me/'+JONES_WA+'?text='+encodeURIComponent(msg);
   const buy = $('#buy'); const u = new URL(buy.href); u.searchParams.set('utm_source','diagnostico'); u.searchParams.set('utm_content', 'fraco-'+STAGES[r.weak].toLowerCase()); buy.href = u.href;
