@@ -1,0 +1,7 @@
+{
+  "name": "jonescarneiro-site",
+  "private": true,
+  "dependencies": {
+    "jspdf": "2.5.1"
+  }
+}

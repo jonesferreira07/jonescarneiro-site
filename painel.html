@@ -83,7 +83,7 @@
       <div class="kpi"><b id="k-gift">0</b><small>Prêmios a liberar</small></div>
     </div>
     <div class="tools">
-      <input id="q" placeholder="Buscar por nome ou WhatsApp">
+      <input id="q" placeholder="Buscar por nome, WhatsApp ou e-mail">
       <select id="fs"><option value="">Todos os status</option><option>novo</option><option>abordado</option><option>comprou</option><option>sem interesse</option></select>
       <select id="fw"><option value="">Todos os pontos fracos</option><option>Acolher</option><option>Conduzir</option><option>Vender</option></select>
       <select id="fi"><option value="">Todo perfil de IA</option><option value="alto">IA: alto</option><option value="medio">IA: médio</option><option value="baixo">IA: baixo</option></select>
@@ -140,7 +140,7 @@ const premioPendente = r => nInd(r)>=5 && !r.premio_liberado;
 function msgPremio(r){ const n=r.nome.split(' ')[0]; return `Oi, ${n}! Aqui é o Jones Carneiro 🎉 ${nInd(r)} pessoas já fizeram o diagnóstico pelo seu link, e você ganhou o curso *Atendimento que Vende*! Vou te mandar o acesso por aqui. Obrigado pela confiança!`; }
 function filtered(){
   const q=$('#q').value.trim().toLowerCase(), fs=$('#fs').value, fw=$('#fw').value, fi=$('#fi').value, fr=$('#fr').value;
-  return rows.filter(r=>(!q||r.nome.toLowerCase().includes(q)||r.whatsapp.includes(q.replace(/\D/g,'')||'§'))&&(!fs||r.status===fs)&&(!fw||r.ponto_fraco===fw)&&(!fi||r.perfil_ia===fi)&&(!fr||(fr==='premio'?premioPendente(r):fr==='indicou'?nInd(r)>0:!!(r.indicado_por&&BYCODE[r.indicado_por]))));
+  return rows.filter(r=>(!q||r.nome.toLowerCase().includes(q)||(r.email||'').includes(q)||r.whatsapp.includes(q.replace(/\D/g,'')||'§'))&&(!fs||r.status===fs)&&(!fw||r.ponto_fraco===fw)&&(!fi||r.perfil_ia===fi)&&(!fr||(fr==='premio'?premioPendente(r):fr==='indicou'?nInd(r)>0:!!(r.indicado_por&&BYCODE[r.indicado_por]))));
 }
 function render(){
   calcInd();
@@ -158,7 +158,7 @@ function render(){
       <div class="scores"><div class="tot"></div><div class="mini"></div></div>
       <div class="act"><select></select><a class="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Abordar</a></div>`;
     el.querySelector('.nm').textContent=r.nome;
-    el.querySelector('.meta').textContent=fmtWa(r.whatsapp)+' · '+fmtDate(r.created_at);
+    el.querySelector('.meta').textContent=fmtWa(r.whatsapp)+(r.email?' · '+r.email:'')+' · '+fmtDate(r.created_at);
     const chips=el.querySelector('.chips');
     [[r.perfil_ia==='alto'?'✦ IA: perfil alto':r.perfil_ia==='medio'?'✦ IA: perfil médio':'', 'ia'],[r.ponto_fraco?'Fraco: '+r.ponto_fraco:'', 'w'],[r.equipe?'Equipe: '+r.equipe:'',''],[r.tempo_repetitivo?'Repetitivo: '+r.tempo_repetitivo:'',''],[r.objetivo?'Objetivo: '+r.objetivo:'',''],[r.onde_dados?'Dados: '+r.onde_dados:'',''],[r.nivel,''],[r.ramo||'',''],[r.origem&&r.origem!=='direto'?r.origem:'',''],[nInd(r)?'Indicou '+nInd(r)+(nInd(r)>=5?' · ganhou o curso':''):'', nInd(r)>=5&&!r.premio_liberado?'gift':'ref'],[r.premio_liberado?'Curso liberado ✓':'','ref'],[r.indicado_por&&BYCODE[r.indicado_por]?'Indicado por '+BYCODE[r.indicado_por].nome:'','ref']].forEach(([t,c])=>{ if(!t) return; const s=document.createElement('span'); s.className='chip '+c; s.textContent=t; chips.appendChild(s); });
     el.querySelector('.tot').innerHTML=''; const tb=document.createElement('span'); tb.textContent=r.nota_total; el.querySelector('.tot').append(tb); const sm=document.createElement('small'); sm.textContent='/100'; el.querySelector('.tot').append(sm);
@@ -187,9 +187,9 @@ function render(){
 ['#q','#fs','#fw','#fi','#fr'].forEach(s=>$(s).addEventListener('input',render));
 $('#reload').addEventListener('click',()=>load().catch(()=>{}));
 $('#csv').addEventListener('click',()=>{
-  const head=['data','nome','whatsapp','ramo','nota_total','acolher','conduzir','vender','nivel','ponto_fraco','equipe','tempo_repetitivo','uso_ia','onde_dados','objetivo','perfil_ia','status','origem','codigo_indicacao','indicado_por','indicacoes','premio_liberado'];
+  const head=['data','nome','whatsapp','email','ramo','nota_total','acolher','conduzir','vender','nivel','ponto_fraco','equipe','tempo_repetitivo','uso_ia','onde_dados','objetivo','perfil_ia','status','origem','codigo_indicacao','indicado_por','indicacoes','premio_liberado'];
   const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[head.join(';')].concat(filtered().map(r=>[fmtDate(r.created_at),r.nome,r.whatsapp,r.ramo,r.nota_total,r.nota_acolher,r.nota_conduzir,r.nota_vender,r.nivel,r.ponto_fraco,r.equipe,r.tempo_repetitivo,r.uso_ia,r.onde_dados,r.objetivo,r.perfil_ia,r.status,r.origem,r.ref_code,r.indicado_por&&BYCODE[r.indicado_por]?BYCODE[r.indicado_por].nome:r.indicado_por,nInd(r),r.premio_liberado?'sim':'não'].map(esc).join(';')));
+  const lines=[head.join(';')].concat(filtered().map(r=>[fmtDate(r.created_at),r.nome,r.whatsapp,r.email,r.ramo,r.nota_total,r.nota_acolher,r.nota_conduzir,r.nota_vender,r.nivel,r.ponto_fraco,r.equipe,r.tempo_repetitivo,r.uso_ia,r.onde_dados,r.objetivo,r.perfil_ia,r.status,r.origem,r.ref_code,r.indicado_por&&BYCODE[r.indicado_por]?BYCODE[r.indicado_por].nome:r.indicado_por,nInd(r),r.premio_liberado?'sim':'não'].map(esc).join(';')));
   const blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='leads-diagnostico.csv'; a.click();
 });
