@@ -13,5 +13,20 @@
       "source": "/obrigado-atendimento",
       "destination": "/obrigado"
     }
+  ],
+  "headers": [
+    {
+      "source": "/tmpia/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
