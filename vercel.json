@@ -13,5 +13,18 @@
       "source": "/obrigado-atendimento",
       "destination": "/obrigado"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "ia.jonescarneiro.com"
+        }
+      ],
+      "destination": "/ia",
+      "permanent": false
+    }
   ]
 }
